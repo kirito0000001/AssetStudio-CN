@@ -97,7 +97,7 @@ namespace AssetStudioGUI
         {
             Thread.CurrentThread.CurrentCulture = new CultureInfo("en-US");
             InitializeComponent();
-            Text = $"AssetStudioGUI v{Application.ProductVersion}";
+            Text = $"AssetStudio 简体中文版 v{Application.ProductVersion}";
             delayTimer = new System.Timers.Timer(800);
             delayTimer.Elapsed += new ElapsedEventHandler(delayTimer_Elapsed);
             displayAll.Checked = Properties.Settings.Default.displayAll;
@@ -170,13 +170,13 @@ namespace AssetStudioGUI
             if (openFileDialog1.ShowDialog(this) == DialogResult.OK)
             {
                 var saveFolderDialog = new OpenFolderDialog();
-                saveFolderDialog.Title = "Select the save folder";
+                saveFolderDialog.Title = "选择保存文件夹";
                 if (saveFolderDialog.ShowDialog(this) == DialogResult.OK)
                 {
                     var fileNames = openFileDialog1.FileNames;
                     var savePath = saveFolderDialog.Folder;
                     var extractedCount = await Task.Run(() => ExtractFile(fileNames, savePath));
-                    StatusStripUpdate($"Finished extracting {extractedCount} files.");
+                    StatusStripUpdate($"已完成提取，共 {extractedCount} 个文件。");
                 }
             }
         }
@@ -187,13 +187,13 @@ namespace AssetStudioGUI
             if (openFolderDialog.ShowDialog(this) == DialogResult.OK)
             {
                 var saveFolderDialog = new OpenFolderDialog();
-                saveFolderDialog.Title = "Select the save folder";
+                saveFolderDialog.Title = "选择保存文件夹";
                 if (saveFolderDialog.ShowDialog(this) == DialogResult.OK)
                 {
                     var path = openFolderDialog.Folder;
                     var savePath = saveFolderDialog.Folder;
                     var extractedCount = await Task.Run(() => ExtractFolder(path, savePath));
-                    StatusStripUpdate($"Finished extracting {extractedCount} files.");
+                    StatusStripUpdate($"已完成提取，共 {extractedCount} 个文件。");
                 }
             }
         }
@@ -202,7 +202,7 @@ namespace AssetStudioGUI
         {
             if (assetsManager.assetsFileList.Count == 0)
             {
-                StatusStripUpdate("No Unity file can be loaded.");
+                StatusStripUpdate("没有可加载的 Unity 文件。");
                 return;
             }
 
@@ -211,11 +211,11 @@ namespace AssetStudioGUI
 
             if (!string.IsNullOrEmpty(productName))
             {
-                Text = $"AssetStudioGUI v{Application.ProductVersion} - {productName} - {assetsManager.assetsFileList[0].unityVersion} - {assetsManager.assetsFileList[0].m_TargetPlatform}";
+                Text = $"AssetStudio 简体中文版 v{Application.ProductVersion} - {productName} - {assetsManager.assetsFileList[0].unityVersion} - {assetsManager.assetsFileList[0].m_TargetPlatform}";
             }
             else
             {
-                Text = $"AssetStudioGUI v{Application.ProductVersion} - no productName - {assetsManager.assetsFileList[0].unityVersion} - {assetsManager.assetsFileList[0].m_TargetPlatform}";
+                Text = $"AssetStudio 简体中文版 v{Application.ProductVersion} - 无产品名 - {assetsManager.assetsFileList[0].unityVersion} - {assetsManager.assetsFileList[0].m_TargetPlatform}";
             }
 
             assetListView.VirtualListSize = visibleAssets.Count;
@@ -254,7 +254,7 @@ namespace AssetStudioGUI
                 filterTypeToolStripMenuItem.DropDownItems.Add(typeItem);
             }
             allToolStripMenuItem.Checked = true;
-            var log = $"Finished loading {assetsManager.assetsFileList.Count} files with {assetListView.Items.Count} exportable assets";
+            var log = $"加载完成：{assetsManager.assetsFileList.Count} 个文件，{assetListView.Items.Count} 个可导出资源";
             var m_ObjectsCount = assetsManager.assetsFileList.Sum(x => x.m_Objects.Count);
             var objectsCount = assetsManager.assetsFileList.Sum(x => x.Objects.Count);
             if (m_ObjectsCount != objectsCount)
@@ -367,7 +367,7 @@ namespace AssetStudioGUI
                         Progress.Report(++i, count);
                     }
 
-                    StatusStripUpdate("Finished exporting class structures");
+                    StatusStripUpdate("类结构导出完成");
                 }
             }
         }
@@ -480,7 +480,7 @@ namespace AssetStudioGUI
 
         private void treeSearch_Enter(object sender, EventArgs e)
         {
-            if (treeSearch.Text == " Search ")
+            if (treeSearch.Text == " 搜索 ")
             {
                 treeSearch.Text = "";
                 treeSearch.ForeColor = SystemColors.WindowText;
@@ -491,7 +491,7 @@ namespace AssetStudioGUI
         {
             if (treeSearch.Text == "")
             {
-                treeSearch.Text = " Search ";
+                treeSearch.Text = " 搜索 ";
                 treeSearch.ForeColor = SystemColors.GrayText;
             }
         }
@@ -549,7 +549,7 @@ namespace AssetStudioGUI
 
         private void listSearch_Enter(object sender, EventArgs e)
         {
-            if (listSearch.Text == " Filter ")
+            if (listSearch.Text == " 筛选 ")
             {
                 listSearch.Text = "";
                 listSearch.ForeColor = SystemColors.WindowText;
@@ -562,7 +562,7 @@ namespace AssetStudioGUI
             if (listSearch.Text == "")
             {
                 enableFiltering = false;
-                listSearch.Text = " Filter ";
+                listSearch.Text = " 筛选 ";
                 listSearch.ForeColor = SystemColors.GrayText;
             }
         }
@@ -723,16 +723,16 @@ namespace AssetStudioGUI
                         break;
                     case VideoClip _:
                     case MovieTexture _:
-                        StatusStripUpdate("Only supported export.");
+                        StatusStripUpdate("此类型仅支持导出。");
                         break;
                     case Sprite m_Sprite:
                         PreviewSprite(assetItem, m_Sprite);
                         break;
                     case Animator _:
-                        StatusStripUpdate("Can be exported to FBX file.");
+                        StatusStripUpdate("可导出为 FBX 文件。");
                         break;
                     case AnimationClip _:
-                        StatusStripUpdate("Can be exported with Animator or Objects");
+                        StatusStripUpdate("可随 Animator 或对象一起导出。");
                         break;
                     default:
                         var str = assetItem.Asset.Dump();
@@ -746,7 +746,7 @@ namespace AssetStudioGUI
             }
             catch (Exception e)
             {
-                MessageBox.Show($"Preview {assetItem.Type}:{assetItem.Text} error\r\n{e.Message}\r\n{e.StackTrace}");
+                MessageBox.Show($"预览 {assetItem.Type}:{assetItem.Text} 时出错\r\n{e.Message}\r\n{e.StackTrace}");
             }
         }
 
@@ -757,7 +757,7 @@ namespace AssetStudioGUI
             {
                 var bitmap = new DirectBitmap(image.ConvertToBytes(), m_Texture2D.m_Width, m_Texture2D.m_Height);
                 image.Dispose();
-                assetItem.InfoText = $"Width: {m_Texture2D.m_Width}\nHeight: {m_Texture2D.m_Height}\nFormat: {m_Texture2D.m_TextureFormat}";
+                assetItem.InfoText = $"宽度：{m_Texture2D.m_Width}\n高度：{m_Texture2D.m_Height}\n格式：{m_Texture2D.m_TextureFormat}";
                 switch (m_Texture2D.m_TextureSettings.m_FilterMode)
                 {
                     case 0: assetItem.InfoText += "\nFilter Mode: Point "; break;
@@ -781,7 +781,7 @@ namespace AssetStudioGUI
                     }
                 }
                 if (validChannel == 0)
-                    assetItem.InfoText += "None";
+                    assetItem.InfoText += "无";
                 if (validChannel != 4)
                 {
                     var bytes = bitmap.Bits;
@@ -804,14 +804,14 @@ namespace AssetStudioGUI
             }
             else
             {
-                StatusStripUpdate("Unsupported image for preview");
+                StatusStripUpdate("不支持预览此图像");
             }
         }
 
         private void PreviewAudioClip(AssetItem assetItem, AudioClip m_AudioClip)
         {
             //Info
-            assetItem.InfoText = "Compression format: ";
+            assetItem.InfoText = "压缩格式：";
             if (m_AudioClip.version[0] < 5)
             {
                 switch (m_AudioClip.m_Type)
@@ -853,7 +853,7 @@ namespace AssetStudioGUI
                         assetItem.InfoText += "iPhone";
                         break;
                     default:
-                        assetItem.InfoText += "Unknown";
+                        assetItem.InfoText += "未知";
                         break;
                 }
             }
@@ -892,7 +892,7 @@ namespace AssetStudioGUI
                         assetItem.InfoText += "PSVita ATRAC9";
                         break;
                     default:
-                        assetItem.InfoText += "Unknown";
+                        assetItem.InfoText += "未知";
                         break;
                 }
             }
@@ -937,7 +937,7 @@ namespace AssetStudioGUI
         private void PreviewShader(Shader m_Shader)
         {
             var str = ShaderConverter.Convert(m_Shader);
-            PreviewText(str == null ? "Serialized Shader can't be read" : str.Replace("\n", "\r\n"));
+            PreviewText(str == null ? "无法读取序列化 Shader" : str.Replace("\n", "\r\n"));
         }
 
         private void PreviewTextAsset(TextAsset m_TextAsset)
@@ -1006,7 +1006,7 @@ namespace AssetStudioGUI
                     return;
                 }
             }
-            StatusStripUpdate("Unsupported font for preview. Try to export.");
+            StatusStripUpdate("不支持预览此字体，请尝试导出。");
         }
 
         private void PreviewMesh(Mesh m_Mesh)
@@ -1017,7 +1017,7 @@ namespace AssetStudioGUI
                 #region Vertices
                 if (m_Mesh.m_Vertices == null || m_Mesh.m_Vertices.Length == 0)
                 {
-                    StatusStripUpdate("Mesh can't be previewed.");
+                    StatusStripUpdate("无法预览此网格（Mesh）。");
                     return;
                 }
                 int count = 3;
@@ -1148,13 +1148,13 @@ namespace AssetStudioGUI
                 #endregion
                 glControl1.Visible = true;
                 CreateVAO();
-                StatusStripUpdate("Using OpenGL Version: " + GL.GetString(StringName.Version) + "\n"
-                                  + "'Mouse Left'=Rotate | 'Mouse Right'=Move | 'Mouse Wheel'=Zoom \n"
-                                  + "'Ctrl W'=Wireframe | 'Ctrl S'=Shade | 'Ctrl N'=ReNormal ");
+                StatusStripUpdate("OpenGL 版本：" + GL.GetString(StringName.Version) + "\n"
+                                  + "鼠标左键：旋转 | 鼠标右键：移动 | 鼠标滚轮：缩放\n"
+                                  + "Ctrl+W：线框 | Ctrl+S：着色 | Ctrl+N：重算法线");
             }
             else
             {
-                StatusStripUpdate("Unable to preview this mesh");
+                StatusStripUpdate("无法预览此网格（Mesh）");
             }
         }
 
@@ -1165,12 +1165,12 @@ namespace AssetStudioGUI
             {
                 var bitmap = new DirectBitmap(image.ConvertToBytes(), image.Width, image.Height);
                 image.Dispose();
-                assetItem.InfoText = $"Width: {bitmap.Width}\nHeight: {bitmap.Height}\n";
+                assetItem.InfoText = $"宽度：{bitmap.Width}\n高度：{bitmap.Height}\n";
                 PreviewTexture(bitmap);
             }
             else
             {
-                StatusStripUpdate("Unsupported sprite for preview.");
+                StatusStripUpdate("不支持预览此精灵（Sprite）。");
             }
         }
 
@@ -1217,7 +1217,7 @@ namespace AssetStudioGUI
 
         private void ResetForm()
         {
-            Text = $"AssetStudioGUI v{Application.ProductVersion}";
+            Text = $"AssetStudio 简体中文版 v{Application.ProductVersion}";
             assetsManager.Clear();
             assemblyLoader.Clear();
             exportableAssets.Clear();
@@ -1240,7 +1240,7 @@ namespace AssetStudioGUI
             sortColumn = -1;
             reverseSort = false;
             enableFiltering = false;
-            listSearch.Text = " Filter ";
+            listSearch.Text = " 筛选 ";
 
             var count = filterTypeToolStripMenuItem.DropDownItems.Count;
             for (var i = 1; i < count; i++)
@@ -1360,7 +1360,7 @@ namespace AssetStudioGUI
             }
             else
             {
-                StatusStripUpdate("No Objects available for export");
+                StatusStripUpdate("没有可导出的对象。");
             }
         }
 
@@ -1385,7 +1385,7 @@ namespace AssetStudioGUI
                     var saveFileDialog = new SaveFileDialog();
                     saveFileDialog.FileName = gameObjects[0].m_Name + " (merge).fbx";
                     saveFileDialog.AddExtension = false;
-                    saveFileDialog.Filter = "Fbx file (*.fbx)|*.fbx";
+                    saveFileDialog.Filter = "FBX 文件 (*.fbx)|*.fbx";
                     saveFileDialog.InitialDirectory = saveDirectoryBackup;
                     if (saveFileDialog.ShowDialog(this) == DialogResult.OK)
                     {
@@ -1405,7 +1405,7 @@ namespace AssetStudioGUI
                 }
                 else
                 {
-                    StatusStripUpdate("No Object selected for export.");
+                    StatusStripUpdate("未选择要导出的对象。");
                 }
             }
         }
@@ -1495,7 +1495,7 @@ namespace AssetStudioGUI
             }
             else
             {
-                StatusStripUpdate("No Objects available for export");
+                StatusStripUpdate("没有可导出的对象。");
             }
         }
 
@@ -1570,7 +1570,7 @@ namespace AssetStudioGUI
             }
             else
             {
-                StatusStripUpdate("No exportable assets loaded");
+                StatusStripUpdate("尚未加载可导出的资源。");
             }
         }
 
@@ -1604,7 +1604,7 @@ namespace AssetStudioGUI
             }
             else
             {
-                StatusStripUpdate("No exportable assets loaded");
+                StatusStripUpdate("尚未加载可导出的资源。");
             }
         }
 
@@ -1620,7 +1620,7 @@ namespace AssetStudioGUI
             ERRCHECK(result);
             if (version < FMOD.VERSION.number)
             {
-                MessageBox.Show($"Error!  You are using an old version of FMOD {version:X}.  This program requires {FMOD.VERSION.number:X}.");
+                MessageBox.Show($"错误：当前 FMOD 版本 {version:X} 过旧，本程序需要版本 {FMOD.VERSION.number:X}。");
                 Application.Exit();
             }
 
@@ -1639,7 +1639,7 @@ namespace AssetStudioGUI
             timer.Stop();
             FMODprogressBar.Value = 0;
             FMODtimerLabel.Text = "0:00.0 / 0:00.0";
-            FMODstatusLabel.Text = "Stopped";
+            FMODstatusLabel.Text = "已停止";
             FMODinfoLabel.Text = "";
 
             if (sound != null && sound.isValid())
@@ -1669,13 +1669,13 @@ namespace AssetStudioGUI
                     result = system.playSound(sound, null, false, out channel);
                     if (ERRCHECK(result)) { return; }
 
-                    FMODpauseButton.Text = "Pause";
+                    FMODpauseButton.Text = "暂停";
                 }
                 else
                 {
                     result = system.playSound(sound, null, false, out channel);
                     if (ERRCHECK(result)) { return; }
-                    FMODstatusLabel.Text = "Playing";
+                    FMODstatusLabel.Text = "正在播放";
 
                     if (FMODprogressBar.Value > 0)
                     {
@@ -1711,14 +1711,14 @@ namespace AssetStudioGUI
 
                     if (paused)
                     {
-                        FMODstatusLabel.Text = "Playing";
-                        FMODpauseButton.Text = "Pause";
+                        FMODstatusLabel.Text = "正在播放";
+                        FMODpauseButton.Text = "暂停";
                         timer.Start();
                     }
                     else
                     {
-                        FMODstatusLabel.Text = "Paused";
-                        FMODpauseButton.Text = "Resume";
+                        FMODstatusLabel.Text = "已暂停";
+                        FMODpauseButton.Text = "继续";
                         timer.Stop();
                     }
                 }
@@ -1744,8 +1744,8 @@ namespace AssetStudioGUI
                     timer.Stop();
                     FMODprogressBar.Value = 0;
                     FMODtimerLabel.Text = "0:00.0 / 0:00.0";
-                    FMODstatusLabel.Text = "Stopped";
-                    FMODpauseButton.Text = "Pause";
+                    FMODstatusLabel.Text = "已停止";
+                    FMODpauseButton.Text = "暂停";
                 }
             }
         }
@@ -1858,7 +1858,7 @@ namespace AssetStudioGUI
 
             FMODtimerLabel.Text = $"{ms / 1000 / 60}:{ms / 1000 % 60}.{ms / 10 % 100} / {FMODlenms / 1000 / 60}:{FMODlenms / 1000 % 60}.{FMODlenms / 10 % 100}";
             FMODprogressBar.Value = (int)(ms * 1000 / FMODlenms);
-            FMODstatusLabel.Text = paused ? "Paused " : playing ? "Playing" : "Stopped";
+            FMODstatusLabel.Text = paused ? "已暂停" : playing ? "正在播放" : "已停止";
 
             if (system != null && channel != null)
             {
@@ -1871,7 +1871,7 @@ namespace AssetStudioGUI
             if (result != FMOD.RESULT.OK)
             {
                 FMODreset();
-                StatusStripUpdate($"FMOD error! {result} - {FMOD.Error.String(result)}");
+                StatusStripUpdate($"FMOD 错误：{result} - {FMOD.Error.String(result)}");
                 return true;
             }
             return false;
