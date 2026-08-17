@@ -800,7 +800,7 @@ namespace AssetStudioGUI
                 }
                 PreviewTexture(bitmap);
 
-                StatusStripUpdate("'Ctrl'+'R'/'G'/'B'/'A' for Channel Toggle");
+                StatusStripUpdate("按 Ctrl+R/G/B/A 切换颜色通道");
             }
             else
             {

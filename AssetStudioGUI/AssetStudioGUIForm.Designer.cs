@@ -806,7 +806,7 @@
             this.FMODcopyright.Name = "FMODcopyright";
             this.FMODcopyright.Size = new System.Drawing.Size(341, 12);
             this.FMODcopyright.TabIndex = 9;
-            this.FMODcopyright.Text = "Audio Engine supplied by FMOD by Firelight Technologies.";
+            this.FMODcopyright.Text = "音频引擎由 Firelight Technologies 的 FMOD 提供。";
             // 
             // FMODinfoLabel
             // 

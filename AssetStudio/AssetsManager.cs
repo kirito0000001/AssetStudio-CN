@@ -97,7 +97,7 @@ namespace AssetStudio
         {
             if (!assetsFileListHash.Contains(reader.FileName))
             {
-                Logger.Info($"Loading {reader.FullPath}");
+                Logger.Info($"正在加载 {reader.FullPath}");
                 try
                 {
                     var assetsFile = new SerializedFile(reader, this);
@@ -137,13 +137,13 @@ namespace AssetStudio
                 }
                 catch (Exception e)
                 {
-                    Logger.Error($"Error while reading assets file {reader.FullPath}", e);
+                    Logger.Error($"读取资源文件时出错：{reader.FullPath}", e);
                     reader.Dispose();
                 }
             }
             else
             {
-                Logger.Info($"Skipping {reader.FullPath}");
+                Logger.Info($"已跳过 {reader.FullPath}");
                 reader.Dispose();
             }
         }
@@ -166,17 +166,17 @@ namespace AssetStudio
                 }
                 catch (Exception e)
                 {
-                    Logger.Error($"Error while reading assets file {reader.FullPath} from {Path.GetFileName(originalPath)}", e);
+                    Logger.Error($"从 {Path.GetFileName(originalPath)} 读取资源文件 {reader.FullPath} 时出错", e);
                     resourceFileReaders.Add(reader.FileName, reader);
                 }
             }
             else
-                Logger.Info($"Skipping {originalPath} ({reader.FileName})");
+                Logger.Info($"已跳过 {originalPath}（{reader.FileName}）");
         }
 
         private void LoadBundleFile(FileReader reader, string originalPath = null)
         {
-            Logger.Info("Loading " + reader.FullPath);
+            Logger.Info("正在加载 " + reader.FullPath);
             try
             {
                 var bundleFile = new BundleFile(reader);
@@ -196,10 +196,10 @@ namespace AssetStudio
             }
             catch (Exception e)
             {
-                var str = $"Error while reading bundle file {reader.FullPath}";
+                var str = $"读取资源包文件时出错：{reader.FullPath}";
                 if (originalPath != null)
                 {
-                    str += $" from {Path.GetFileName(originalPath)}";
+                    str += $"，来源：{Path.GetFileName(originalPath)}";
                 }
                 Logger.Error(str, e);
             }
@@ -211,7 +211,7 @@ namespace AssetStudio
 
         private void LoadWebFile(FileReader reader)
         {
-            Logger.Info("Loading " + reader.FullPath);
+            Logger.Info("正在加载 " + reader.FullPath);
             try
             {
                 var webFile = new WebFile(reader);
@@ -238,7 +238,7 @@ namespace AssetStudio
             }
             catch (Exception e)
             {
-                Logger.Error($"Error while reading web file {reader.FullPath}", e);
+                Logger.Error($"读取 Web 文件时出错：{reader.FullPath}", e);
             }
             finally
             {
@@ -248,7 +248,7 @@ namespace AssetStudio
 
         private void LoadZipFile(FileReader reader)
         {
-            Logger.Info("Loading " + reader.FileName);
+            Logger.Info("正在加载 " + reader.FileName);
             try
             {
                 using (ZipArchive archive = new ZipArchive(reader.BaseStream, ZipArchiveMode.Read))
@@ -298,7 +298,7 @@ namespace AssetStudio
                         }
                         catch (Exception e)
                         {
-                            Logger.Error($"Error while reading zip split file {basePath}", e);
+                            Logger.Error($"读取 ZIP 分卷文件时出错：{basePath}", e);
                         }
                     }
 
@@ -331,14 +331,14 @@ namespace AssetStudio
                         }
                         catch (Exception e)
                         {
-                            Logger.Error($"Error while reading zip entry {entry.FullName}", e);
+                            Logger.Error($"读取 ZIP 条目时出错：{entry.FullName}", e);
                         }
                     }
                 }
             }
             catch (Exception e)
             {
-                Logger.Error($"Error while reading zip file {reader.FileName}", e);
+                Logger.Error($"读取 ZIP 文件时出错：{reader.FileName}", e);
             }
             finally
             {
@@ -350,7 +350,7 @@ namespace AssetStudio
         {
             if (assetsFile.IsVersionStripped && string.IsNullOrEmpty(SpecifyUnityVersion))
             {
-                throw new Exception("The Unity version has been stripped, please set the version in the options");
+                throw new Exception("文件中的 Unity 版本信息已被移除，请在选项中指定 Unity 版本");
             }
             if (!string.IsNullOrEmpty(SpecifyUnityVersion))
             {
@@ -378,7 +378,7 @@ namespace AssetStudio
 
         private void ReadAssets()
         {
-            Logger.Info("Read assets...");
+            Logger.Info("正在读取资源...");
 
             var progressCount = assetsFileList.Sum(x => x.m_Objects.Count);
             int i = 0;
@@ -486,10 +486,10 @@ namespace AssetStudio
                     catch (Exception e)
                     {
                         var sb = new StringBuilder();
-                        sb.AppendLine("Unable to load object")
-                            .AppendLine($"Assets {assetsFile.fileName}")
-                            .AppendLine($"Path {assetsFile.originalPath}")
-                            .AppendLine($"Type {objectReader.type}")
+                        sb.AppendLine("无法加载对象")
+                            .AppendLine($"资源文件：{assetsFile.fileName}")
+                            .AppendLine($"路径：{assetsFile.originalPath}")
+                            .AppendLine($"类型：{objectReader.type}")
                             .AppendLine($"PathID {objectInfo.m_PathID}")
                             .Append(e);
                         Logger.Error(sb.ToString());
@@ -502,7 +502,7 @@ namespace AssetStudio
 
         private void ProcessAssets()
         {
-            Logger.Info("Process Assets...");
+            Logger.Info("正在处理资源...");
 
             foreach (var assetsFile in assetsFileList)
             {
