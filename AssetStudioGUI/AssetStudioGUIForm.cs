@@ -1,4 +1,4 @@
-﻿using AssetStudio;
+using AssetStudio;
 using Newtonsoft.Json;
 using OpenTK;
 using OpenTK.Graphics.OpenGL;
@@ -1531,7 +1531,7 @@ namespace AssetStudioGUI
             {
                 visibleAssets = exportableAssets;
             }
-            if (listSearch.Text != " Filter ")
+            if (listSearch.Text != " 筛选 ")
             {
                 visibleAssets = visibleAssets.FindAll(
                     x => x.Text.IndexOf(listSearch.Text, StringComparison.OrdinalIgnoreCase) >= 0 ||
